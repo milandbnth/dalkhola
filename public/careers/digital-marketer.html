@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digital Marketer Application | Dalkhola Online</title>
+  <meta name="description"
+    content="Apply for the Digital Marketer opportunity at Dalkhola Online. Share your experience, skills and portfolio.">
+
+  <!-- Google Fonts: matching the Dalkhola Online home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Site-wide stylesheet and shared components -->
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/shared/header.js" defer></script>
+  <script src="/js/shared/footer.js" defer></script>
+
+  <!-- SHARED-FAVICON:START -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/dalkhola-favicon.png">
+  <!-- SHARED-FAVICON:END -->
+
+  <style>
+    :root {
+      --career-ink: #172033;
+      --career-muted: #647084;
+      --career-line: #e2e8f0;
+      --career-accent: #2457d6;
+      --career-soft: #f4f7fc;
+    }
+
+    .career-page {
+      padding: 34px 0 76px;
+      color: var(--career-ink);
+    }
+
+    .career-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: clamp(28px, 5vw, 58px);
+      margin-bottom: 34px;
+      background: linear-gradient(120deg, #101d3b 0%, #183d78 58%, #2865c7 100%);
+      color: #fff;
+    }
+
+    .career-hero::after {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      right: -95px;
+      top: -145px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255, 255, 255, .045), 0 0 0 75px rgba(255, 255, 255, .035);
+    }
+
+    .career-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #c7dcff;
+    }
+
+    .career-hero h1 {
+      max-width: 720px;
+      margin: 14px 0 12px;
+      color: #fff;
+      font: 800 clamp(34px, 5vw, 58px)/1.04 "Bricolage Grotesque", sans-serif;
+      letter-spacing: -.035em;
+    }
+
+    .career-hero p {
+      max-width: 650px;
+      margin: 0;
+      color: #e0eaff;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .career-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .career-meta span {
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: #f1f6ff;
+      font-size: 13px;
+    }
+
+    .career-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .career-form-card,
+    .career-aside-card {
+      background: #fff;
+      border: 1px solid var(--career-line);
+      border-radius: 20px;
+      box-shadow: 0 12px 36px rgba(23, 32, 51, .055);
+    }
+
+    .career-form-card {
+      padding: clamp(22px, 4vw, 38px);
+    }
+
+    .career-form-heading {
+      margin-bottom: 27px;
+    }
+
+    .career-form-heading h2,
+    .career-aside-card h2 {
+      margin: 0 0 8px;
+      font: 700 26px/1.2 "Bricolage Grotesque", sans-serif;
+      color: var(--career-ink);
+    }
+
+    .career-form-heading p,
+    .career-aside-card p {
+      margin: 0;
+      color: var(--career-muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .career-section-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 27px 0 16px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--career-line);
+      font: 700 17px "Bricolage Grotesque", sans-serif;
+    }
+
+    .career-section-title span {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      background: #eaf0ff;
+      color: var(--career-accent);
+      font: 700 12px "Public Sans", sans-serif;
+    }
+
+    .career-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px 16px;
+    }
+
+    .career-field {
+      min-width: 0;
+    }
+
+    .career-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .career-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #263247;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .career-field label .optional {
+      color: #8792a4;
+      font-weight: 400;
+    }
+
+    .career-field input,
+    .career-field select,
+    .career-field textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid #d8e0eb;
+      border-radius: 10px;
+      background: #fff;
+      padding: 11px 13px;
+      color: var(--career-ink);
+      font: 14px "Public Sans", sans-serif;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .career-field textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .career-field input:focus,
+    .career-field select:focus,
+    .career-field textarea:focus {
+      border-color: var(--career-accent);
+      box-shadow: 0 0 0 3px rgba(36, 87, 214, .11);
+    }
+
+    .career-field input[type="file"] {
+      padding: 9px;
+      background: var(--career-soft);
+    }
+
+    .career-help {
+      display: block;
+      margin-top: 6px;
+      color: #7a8698;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .career-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 22px 0;
+      color: #596579;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .career-consent input {
+      margin-top: 3px;
+      accent-color: var(--career-accent);
+    }
+
+    .career-submit {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      border: 0;
+      border-radius: 11px;
+      padding: 0 24px;
+      background: var(--career-accent);
+      color: #fff;
+      font: 700 14px "Public Sans", sans-serif;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .career-submit:hover {
+      background: #1948bd;
+      transform: translateY(-1px);
+    }
+
+    .career-submit:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .career-status {
+      display: none;
+      margin-top: 16px;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .career-status.success {
+      display: block;
+      background: #eaf8ef;
+      color: #176437;
+      border: 1px solid #bce7ca;
+    }
+
+    .career-status.error {
+      display: block;
+      background: #fff1f0;
+      color: #9f2922;
+      border: 1px solid #f2c5c1;
+    }
+
+    .career-aside {
+      display: grid;
+      gap: 16px;
+    }
+
+    .career-aside-card {
+      padding: 23px;
+    }
+
+    .career-aside-card h2 {
+      font-size: 20px;
+    }
+
+    .career-perks {
+      display: grid;
+      gap: 15px;
+      margin-top: 18px;
+    }
+
+    .career-perk {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .career-perk-icon {
+      display: grid;
+      flex: 0 0 34px;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #eef3ff;
+      font-size: 16px;
+    }
+
+    .career-perk strong {
+      display: block;
+      margin: 1px 0 3px;
+      font-size: 13px;
+    }
+
+    .career-perk small {
+      display: block;
+      color: var(--career-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .career-note {
+      background: var(--career-soft);
+      border-radius: 13px;
+      padding: 15px;
+      color: #5d6a7e;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .career-note strong {
+      color: #263247;
+    }
+
+    .career-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: #2457d6;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .career-back:hover {
+      gap: 13px;
+      color: #173d9b;
+    }
+
+    .career-back span {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    @media (max-width: 850px) {
+      .career-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .career-aside {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .career-page {
+        padding-top: 20px;
+      }
+
+      .career-fields,
+      .career-aside {
+        grid-template-columns: 1fr;
+      }
+
+      .career-hero {
+        border-radius: 17px;
+      }
+
+      .career-submit {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SHARED-HEADER:START -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="brand-logo-container">
+          <img src="/images/dalkhola-online-logo.svg" alt="Dalkhola Online">
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/business.html">Business</a>
+        <a href="/education.html">Education</a>
+        <a href="/services.html">Services</a>
+        <a href="/transport.html">Transport</a>
+      </nav>
+    </div>
+  </header>
+  <!-- SHARED-HEADER:END -->
+
+  <main id="top" class="career-page">
+    <div class="wrap">
+
+      <a href="/careers/" class="career-back">
+        <span aria-hidden="true">←</span>
+        Back to Careers
+      </a>
+      <div class="career-layout">
+        <section class="career-form-card" aria-labelledby="application-heading">
+          <div class="career-form-heading">
+            <h2 id="application-heading">Digital Marketer — Apply Now</h2>
+            <p>Complete the form below. Fields marked with * are required. Please share links to examples of your work
+              wherever possible.</p>
+          </div>
+
+          <!-- Configure the Apps Script Web App URL below before publishing. -->
+          <form id="careerApplicationForm" novalidate>
+            <h3 class="career-section-title"><span>01</span> Personal information</h3>
+            <div class="career-fields">
+              <div class="career-field">
+                <label for="fullName">Full name *</label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" required maxlength="100"
+                  placeholder="Your full name">
+              </div>
+              <div class="career-field">
+                <label for="email">Email address *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="150"
+                  placeholder="you@example.com">
+              </div>
+              <div class="career-field">
+                <label for="phone">Phone number *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="+91">
+              </div>
+              <div class="career-field">
+                <label for="location">Current location *</label>
+                <input id="location" name="location" type="text" required maxlength="120" placeholder="City, State">
+              </div>
+            </div>
+
+            <h3 class="career-section-title"><span>02</span> Education & experience</h3>
+            <div class="career-fields">
+              <div class="career-field">
+                <label for="education">Highest qualification *</label>
+                <select id="education" name="education" required>
+                  <option value="">Select qualification</option>
+                  <option>Higher Secondary</option>
+                  <option>Diploma</option>
+                  <option>Graduate</option>
+                  <option>Postgraduate</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="career-field">
+                <label for="experience">Digital marketing experience *</label>
+                <select id="experience" name="experience" required>
+                  <option value="">Select experience</option>
+                  <option>Fresher</option>
+                  <option>Less than 1 year</option>
+                  <option>1–2 years</option>
+                  <option>3–5 years</option>
+                  <option>More than 5 years</option>
+                </select>
+              </div>
+              <div class="career-field">
+                <label for="availability">Availability *</label>
+                <select id="availability" name="availability" required>
+                  <option value="">Select availability</option>
+                  <option>Immediately</option>
+                  <option>Within 15 days</option>
+                  <option>Within 30 days</option>
+                  <option>More than 30 days</option>
+                </select>
+              </div>
+              <div class="career-field">
+                <label for="salary">Expected monthly salary (₹) <span class="optional">— optional</span></label>
+                <input id="salary" name="salary" type="number" min="0" max="99999" placeholder="">
+              </div>
+            </div>
+
+            <h3 class="career-section-title"><span>03</span> Marketing skills & work</h3>
+            <div class="career-fields">
+              <div class="career-field full">
+                <label for="skills">Your key skills *</label>
+                <input id="skills" name="skills" type="text" required maxlength="500"
+                  placeholder="e.g. SEO, social media, content writing, Google Ads, Meta Ads, analytics">
+                <small class="career-help">List the tools and platforms you can work with.</small>
+              </div>
+              <div class="career-field full">
+                <label for="portfolio">Portfolio / LinkedIn / work samples <span class="optional">—
+                    optional</span></label>
+                <input id="portfolio" name="portfolio" type="url" maxlength="500" placeholder="https://">
+                <small class="career-help">Share a portfolio, LinkedIn profile, campaign example or social page you have
+                  managed.</small>
+              </div>
+              <div class="career-field full">
+                <label for="experienceSummary">Describe your relevant experience *</label>
+                <textarea id="experienceSummary" name="experienceSummary" required maxlength="3000"
+                  placeholder="Tell us about campaigns, pages, content, results or projects you have worked on. Freshers can describe relevant projects or coursework."></textarea>
+              </div>
+              <div class="career-field full">
+                <label for="motivation">Why would you like to work with Dalkhola Online? *</label>
+                <textarea id="motivation" name="motivation" required maxlength="2000"
+                  placeholder="What would you bring to the role, and how would you help grow our digital presence?"></textarea>
+              </div>
+              <div class="career-field full">
+                <label for="resume">Upload your CV / Resume (PDF) *</label>
+                <input id="resume" name="resume" type="file" accept=".pdf,application/pdf" required>
+                <small class="career-help">PDF only. Maximum file size: 5 MB.</small>
+              </div>
+            </div>
+
+            <label class="career-consent">
+              <input type="checkbox" id="consent" name="consent" required>
+              <span>I confirm that the information provided is accurate and agree that Dalkhola Online may contact me
+                regarding this job application. *</span>
+            </label>
+
+            <button class="career-submit" id="submitApplication" type="submit">
+              Submit application <span aria-hidden="true">↗</span>
+            </button>
+            <div id="careerStatus" class="career-status" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <aside class="career-aside">
+          <section class="career-aside-card">
+            <h2>What you’ll work on</h2>
+            <p>Help shape how people find, follow and engage with Dalkhola Online.</p>
+            <div class="career-perks">
+              <div class="career-perk"><span class="career-perk-icon">📱</span>
+                <div><strong>Social media</strong><small>Plan and publish useful, engaging content.</small></div>
+              </div>
+              <div class="career-perk"><span class="career-perk-icon">✍️</span>
+                <div><strong>Content & SEO</strong><small>Improve reach through content and search visibility.</small>
+                </div>
+              </div>
+              <div class="career-perk"><span class="career-perk-icon">📊</span>
+                <div><strong>Campaign insights</strong><small>Track performance and learn from results.</small></div>
+              </div>
+              <div class="career-perk"><span class="career-perk-icon">📣</span>
+                <div><strong>Brand growth</strong><small>Build awareness and community engagement.</small></div>
+              </div>
+            </div>
+          </section>
+          <section class="career-aside-card">
+            <h2>Before you apply</h2>
+            <p>Make your application stand out with clear, relevant examples.</p>
+            <div class="career-note" style="margin-top:16px">
+              <strong>Helpful tip</strong><br>
+              Include measurable results where possible—such as audience growth, reach, leads, engagement or website
+              traffic. If you are a fresher, share a personal project or sample campaign.
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /*
+      APPLICATION BACKEND
+      Add your deployed Google Apps Script Web App URL here.
+      The Apps Script endpoint must accept a JSON POST containing the
+      form fields and a base64-encoded PDF resume.
+    */
+    const APPLICATION_ENDPOINT = "https://script.google.com/macros/s/AKfycbyX1d3sYAyug6THHVXhaBvPvo64pFIiEsAQyhR1ztVq5exn6_RdlxgK6rPJy6fC2FRyKQ/exec";
+
+    const applicationForm = document.getElementById("careerApplicationForm");
+    const submitButton = document.getElementById("submitApplication");
+    const statusBox = document.getElementById("careerStatus");
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = "career-status " + type;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+        reader.onerror = () => reject(new Error("The CV could not be read. Please try again."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    applicationForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusBox.className = "career-status";
+      statusBox.textContent = "";
+
+      if (!applicationForm.reportValidity()) return;
+
+      if (APPLICATION_ENDPOINT.includes("PASTE_YOUR_")) {
+        showStatus("The application form is ready, but the Google Apps Script Web App URL has not been configured yet.", "error");
+        return;
+      }
+
+      const resume = document.getElementById("resume").files[0];
+      if (!resume || resume.type !== "application/pdf" || !resume.name.toLowerCase().endsWith(".pdf")) {
+        showStatus("Please upload your CV as a PDF file.", "error");
+        return;
+      }
+      if (resume.size > 5 * 1024 * 1024) {
+        showStatus("Your PDF is larger than 5 MB. Please upload a smaller file.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting…";
+
+      try {
+        const formData = new FormData(applicationForm);
+        const payload = {};
+        for (const [key, value] of formData.entries()) {
+          if (key !== "resume" && key !== "consent") payload[key] = value;
+        }
+        payload.consent = document.getElementById("consent").checked;
+        payload.resume = {
+          fileName: resume.name,
+          mimeType: "application/pdf",
+          base64: await fileToBase64(resume)
+        };
+
+        await fetch(APPLICATION_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        showStatus(
+          "Your application request was sent. Please wait while we process it.",
+          "success"
+        );
+      } catch (error) {
+        showStatus(error.message || "Something went wrong. Please try again later.", "error");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Submit application <span aria-hidden="true">↗</span>';
+      }
+    });
+  </script>
+</body>
+
+</html>

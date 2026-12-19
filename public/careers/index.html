@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Careers | Dalkhola Online</title>
+  <meta name="description"
+    content="Explore career opportunities at Dalkhola Online. Discover open roles and apply to join our team.">
+  <meta name="theme-color" content="#101d3b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/shared/header.js" defer></script>
+  <script src="/js/shared/footer.js" defer></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/dalkhola-favicon.png">
+
+
+  <style>
+    :root {
+      --career-ink: #172033;
+      --career-muted: #657187;
+      --career-line: #e3e9f2;
+      --career-accent: #2457d6;
+      --career-soft: #f4f7fc
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: "Public Sans", sans-serif;
+      color: var(--career-ink)
+    }
+
+    .career-wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto
+    }
+
+    .career-main {
+      padding: 34px 0 78px
+    }
+
+    .career-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      padding: clamp(30px, 6vw, 68px);
+      margin-bottom: 36px;
+      background: linear-gradient(118deg, #101d3b 0%, #183d78 58%, #2865c7 100%);
+      color: #fff
+    }
+
+    .career-hero:after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -100px;
+      top: -155px;
+      border: 1px solid #ffffff2e;
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px #ffffff0b, 0 0 0 80px #ffffff09;
+      pointer-events: none
+    }
+
+    .career-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #c9ddff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase
+    }
+
+    .career-hero h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 15px 0 14px;
+      color: #fff;
+      font: 800 clamp(38px, 6vw, 66px)/1.02 "Bricolage Grotesque", sans-serif;
+      letter-spacing: -.04em
+    }
+
+    .career-hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0;
+      color: #e2ebfb;
+      font-size: 16px;
+      line-height: 1.8
+    }
+
+    .career-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px
+    }
+
+    .career-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .18s, background .18s
+    }
+
+    .career-btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .career-btn-light {
+      background: #fff;
+      color: #17366b
+    }
+
+    .career-btn-ghost {
+      border: 1px solid #ffffff70;
+      color: #fff
+    }
+
+    .career-section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 0 18px
+    }
+
+    .career-eyebrow {
+      margin: 0 0 7px;
+      color: var(--career-accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase
+    }
+
+    .career-section-head h2 {
+      margin: 0;
+      font: 700 clamp(26px, 4vw, 34px)/1.15 "Bricolage Grotesque", sans-serif;
+      color: var(--career-ink)
+    }
+
+    .career-count {
+      flex: none;
+      padding: 7px 11px;
+      border: 1px solid var(--career-line);
+      border-radius: 999px;
+      color: var(--career-muted);
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .career-job {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+      padding: 25px 27px;
+      border: 1px solid var(--career-line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px #1720330a
+    }
+
+    .career-job-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px
+    }
+
+    .career-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eaf7ef;
+      color: #187044;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase
+    }
+
+    .career-status:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #25a765
+    }
+
+    .career-type {
+      color: #7b8799;
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .career-job h3 {
+      margin: 0 0 8px;
+      font: 700 24px/1.2 "Bricolage Grotesque", sans-serif;
+      color: var(--career-ink)
+    }
+
+    .career-job p {
+      max-width: 700px;
+      margin: 0;
+      color: var(--career-muted);
+      font-size: 14px;
+      line-height: 1.7
+    }
+
+    .career-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px
+    }
+
+    .career-tags span {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--career-soft);
+      color: #536178;
+      font-size: 11px;
+      font-weight: 600
+    }
+
+    .career-apply {
+      white-space: nowrap;
+      background: var(--career-accent);
+      color: #fff
+    }
+
+    .career-empty {
+      margin-top: 15px;
+      padding: 19px 22px;
+      border: 1px dashed #cbd5e3;
+      border-radius: 14px;
+      background: #fafbfd;
+      color: var(--career-muted);
+      font-size: 13px;
+      line-height: 1.65
+    }
+
+    .career-empty strong {
+      color: #344158
+    }
+
+    .career-bottom {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      margin-top: 34px
+    }
+
+    .career-info {
+      padding: 25px;
+      border: 1px solid var(--career-line);
+      border-radius: 17px;
+      background: #fff
+    }
+
+    .career-info h2 {
+      margin: 0 0 9px;
+      font: 700 21px "Bricolage Grotesque", sans-serif
+    }
+
+    .career-info p {
+      margin: 0;
+      color: var(--career-muted);
+      font-size: 13px;
+      line-height: 1.75
+    }
+
+    .career-info a {
+      color: var(--career-accent);
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    .career-info a:hover {
+      text-decoration: underline
+    }
+
+    .career-note {
+      padding: 25px;
+      border-radius: 17px;
+      background: var(--career-soft)
+    }
+
+    .career-note h2 {
+      margin: 0 0 9px;
+      font: 700 21px "Bricolage Grotesque", sans-serif
+    }
+
+    .career-note p {
+      margin: 0;
+      color: var(--career-muted);
+      font-size: 13px;
+      line-height: 1.75
+    }
+
+    @media(max-width:700px) {
+      .career-main {
+        padding-top: 20px
+      }
+
+      .career-wrap {
+        width: min(100% - 28px, 1120px)
+      }
+
+      .career-job {
+        grid-template-columns: 1fr;
+        padding: 21px
+      }
+
+      .career-apply {
+        width: 100%
+      }
+
+      .career-bottom {
+        grid-template-columns: 1fr
+      }
+
+      .career-section-head {
+        align-items: start;
+        flex-direction: column
+      }
+
+      .career-hero {
+        border-radius: 18px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SHARED-HEADER:START -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Dalkhola Online home">
+        <span class="brand-logo-container"><img src="/images/dalkhola-online-logo.svg" alt="Dalkhola Online"></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/business.html">Business</a>
+        <a href="/education.html">Education</a>
+        <a href="/services.html">Services</a>
+        <a href="/transport.html">Transport</a>
+        <a href="/careers/" aria-current="page" class="active">Careers</a>
+      </nav>
+    </div>
+  </header>
+  <!-- SHARED-HEADER:END -->
+
+  <main class="career-main">
+    <div class="career-wrap">
+      <section class="career-hero" aria-labelledby="career-title">
+        <span class="career-kicker">✦ Careers at Dalkhola Online</span>
+        <h1 id="career-title">Do meaningful work. Grow with us.</h1>
+        <p>We’re building a useful digital platform for the Dalkhola community. If you’re curious, creative and ready to
+          make an impact, explore our current opening and take the next step with us.</p>
+        <div class="career-hero-actions">
+          <a class="career-btn career-btn-light" href="#open-positions">Explore open positions <span
+              aria-hidden="true">↓</span></a>
+          <a class="career-btn career-btn-ghost" href="/contact.html">Contact us <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="open-positions" aria-labelledby="positions-title">
+        <div class="career-section-head">
+          <div>
+            <p class="career-eyebrow">Find your next opportunity</p>
+            <h2 id="positions-title">Current openings</h2>
+          </div>
+          <span class="career-count">1 open position</span>
+        </div>
+
+        <article class="career-job">
+          <div>
+            <div class="career-job-top"><span class="career-status">Now hiring</span><span class="career-type">Digital
+                Marketing · Dalkhola, West Bengal</span></div>
+            <h3>Digital Marketer</h3>
+            <p>Help more people discover Dalkhola Online through social media, content, SEO and digital campaigns. We
+              welcome applicants who can demonstrate relevant skills through professional experience, personal projects
+              or sample work.</p>
+            <div class="career-tags" aria-label="Role areas"><span>Social media</span><span>Content &amp;
+                SEO</span><span>Campaigns</span><span>Analytics</span></div>
+          </div>
+          <a class="career-btn career-apply" href="digital-marketer.html">
+            View role &amp; apply <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <div class="career-empty"><strong>More opportunities:</strong> New vacancies will be listed on this page as they
+          become available. Please check back for updates.</div>
+
+        <!-- FUTURE OPENING TEMPLATE
+        Duplicate the article.career-job block above for each new vacancy.
+        Update the role title, short description, tags, location/type, and application URL.
+        Change the position count in .career-count to match the number of live openings.
+        Do not display a role as open until its application page is ready.
+        -->
+      </section>
+
+      <section class="career-bottom" aria-label="Careers information">
+        <div class="career-info">
+          <h2>What we value</h2>
+          <p>We appreciate thoughtful ideas, clear communication, practical skills and a willingness to learn. When
+            applying, include relevant examples of your work and explain how you could contribute to Dalkhola Online.
+          </p>
+        </div>
+        <div class="career-note">
+          <h2>Stay connected</h2>
+          <p>Don’t see a suitable role right now? Keep an eye on this page for future openings. For general enquiries,
+            visit our <a href="/contact.html">contact page</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+
+</html>
